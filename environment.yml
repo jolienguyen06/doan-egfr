@@ -1,0 +1,15 @@
+name: vs-ml
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - rdkit
+  - scikit-learn
+  - pandas
+  - numpy
+  - matplotlib
+  - jupyter
+  - openbabel
+  - biopython
+  - pymol-open-source
+  - vina
+  - pip
