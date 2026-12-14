@@ -281,4 +281,7 @@ dependencies:
   - zipp=4.1.2=pyh5ded981_0
   - zlib-ng=2.3.3=h31dac16_1
   - zstd=1.5.7=hf451053_7
+  - pip:
+      - gemmi==0.7.5
+      - meeko==0.8.0
 prefix: /Users/jolie/miniforge3/envs/vs-ml

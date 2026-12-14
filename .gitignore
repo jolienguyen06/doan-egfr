@@ -231,3 +231,11 @@ ligands/sdf/
 ligands/prepared/
 *.pdbqt
 *.sdf
+
+# Do an sang loc ao
+.DS_Store
+docking/redock/*.pdb
+
+# Giu lai input da kiem chung (vuot quy tac *.pdbqt o tren)
+!protein/receptor_mk.pdbqt
+!protein/ligand_meeko.pdbqt

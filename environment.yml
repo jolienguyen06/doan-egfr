@@ -1,8 +1,9 @@
 name: vs-ml
-channels: [conda-forge]
+channels:
+  - conda-forge
 dependencies:
   - python=3.11
-  - rdkit
+  - rdkit=2026.03.1
   - scikit-learn
   - pandas
   - numpy
@@ -13,3 +14,6 @@ dependencies:
   - pymol-open-source
   - vina
   - pip
+  - pip:
+      - meeko
+      - gemmi
