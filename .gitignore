@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Du lieu va output cua do an
+data/raw/
+docking/screen/out/
+docking/screen/log/
+docking/redock/*.pdbqt
+ligands/sdf/
+ligands/prepared/
+*.pdbqt
+*.sdf
