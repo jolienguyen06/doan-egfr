@@ -1,0 +1,11 @@
+Processing stage,Data level,Remaining,Excluded,Retention (%)
+Raw ChEMBL dataset,Activity records,58847,,
+IC50 filtering,Activity records,26600,32247,45.2
+Standard units (nM),Activity records,25244,1356,94.9
+Exact standard relation,Activity records,19646,5598,77.82
+Valid standard value,Activity records,19643,3,99.98
+Binding assay,Activity records,18380,1263,93.57
+Median aggregation,Molecules,10523,,
+SMILES validation,Molecules,10506,17,99.84
+Canonicalization,Molecules,10506,0,100.0
+Additional quality control,Molecules,10407,99,99.06
