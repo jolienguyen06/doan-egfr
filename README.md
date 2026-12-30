@@ -1,3 +1,109 @@
+# Virtual Screening with Machine Learning for EGFR
+
+Finding candidate inhibitors of EGFR, a protein target implicated in cancer.
+
+Undergraduate project — Nguyen Khanh Linh (2452672) · Dang Tran Bao Tran (2453280)
+Supervisor: Assoc. Prof. Dr. Tran Thi Thu Hanh
+Faculty of Applied Science, Ho Chi Minh City University of Technology (HCMUT), VNU-HCM
+
+*Bản tiếng Việt ở phần dưới / Vietnamese version below.*
+
+## Progress
+
+| Step | Work | Status |
+| --- | --- | --- |
+| 0 | Computational environment | Done |
+| 1–2 | Protein preparation | Done |
+| 3 | Redocking validation | Passed, RMSD 1.42 Å |
+| 4 | Large-scale screening | Not started |
+| 5–6 | ChEMBL data collection and cleaning | Done, 10,407 molecules |
+| 7–8 | Descriptors and machine learning model | Not started |
+| 9 | Combining docking score with ML probability | Not started |
+| 10 | Decoy validation | Not started |
+
+The project is split into two parallel branches. Branch A (protein and docking)
+is run by Khanh Linh; branch B (activity data and machine learning) by Bao Tran.
+
+## Target protein
+
+| Parameter | Value |
+| --- | --- |
+| Protein | EGFR, tyrosine kinase domain |
+| PDB ID | 1M17 |
+| Chain | A |
+| Resolution | 2.60 Å |
+| Crystal ligand | AQ4 (erlotinib) |
+| Docking box centre | (21.857, 0.260, 52.761) |
+| Box size | 18 × 18 × 18 Å |
+
+Redocking the crystal ligand gives an RMSD of 1.42 Å against the experimental
+pose, below the 2.0 Å acceptance threshold. Validation figure:
+`results/redock_overlay.png`
+
+The reference receptor is `protein/receptor_mk.pdbqt`, prepared with Meeko using
+`--default_altloc A`. The Open Babel version, `protein/receptor.pdbqt`, is kept
+out of the repository: it retains both alternate conformations of Cys751 and
+Asp831, which corrupts the docking grid.
+
+## Data
+
+Source: ChEMBL, target CHEMBL203 (human EGFR). From 58,847 raw activity records,
+filtering for IC50, nanomolar units, exact relations and binding assays, then
+taking the median per molecule, leaves 10,407 molecules.
+
+| | Value |
+| --- | --- |
+| Total molecules | 10,407 |
+| Active (pIC50 ≥ 6.0) | 7,898 (75.9%) |
+| Inactive | 2,509 (24.1%) |
+| pIC50 range | 4.00 – 11.00 |
+
+The working set is `data/processed/chembl_egfr_clean_qc.csv`.
+
+`chembl_egfr_clean.csv` is kept for comparison but is not used for analysis: it
+contains physically implausible values, the highest being pIC50 = 17.30, which
+corresponds to an IC50 of roughly 5 attomolar.
+
+Two cautions when using this dataset. 184 molecules have disconnected SMILES
+(salt forms containing `.`), so the largest fragment must be extracted before
+generating 3D structures for docking. The 3:1 class imbalance toward actives
+means accuracy is not a suitable evaluation metric.
+
+## Environment
+
+Built with Miniforge (conda 26.9.4) from the conda-forge channel.
+
+    conda env create -f environment.yml
+    conda activate vs-ml
+
+| Software | Version |
+| --- | --- |
+| Python | 3.11 |
+| AutoDock Vina | 1.2.7 |
+| Meeko | 0.8.0 |
+| RDKit | 2026.03.1 |
+| Open Babel | 3.2.1 |
+
+RDKit is pinned at 2026.03.1 because AutoDock Vina 1.2.7 on conda-forge is built
+against Boost 1.86, while RDKit 2026.09 requires Boost 1.90; the two packages are
+mutually exclusive. Pinning also ensures both machines in the group compute
+descriptors with the same version. The group works across macOS and Windows.
+
+`environment-lock.yml` is a full `conda env export`, kept so that the exact build
+number of every package can be traced.
+
+## Repository layout
+
+    data/processed/   cleaned ChEMBL data
+    protein/          receptor, reference ligand, Vina configuration
+    docking/          docking results
+    scripts/          PyMOL scripts
+    notebooks/        data processing notebooks
+    results/          figures for the report
+    handover/         handover notes between branches
+
+---
+
 # Sàng lọc ảo kết hợp học máy
 
 Tìm phân tử ứng viên ức chế EGFR, một protein đích liên quan đến ung thư.
@@ -57,6 +163,11 @@ Bản chembl_egfr_clean.csv giữ để đối chiếu nhưng không dùng để
 chứa giá trị bất khả thi về mặt vật lý, cao nhất là pIC50 = 17,30 tương
 đương IC50 khoảng 5 attomolar.
 
+Hai lưu ý khi dùng tập dữ liệu này: 184 phân tử có SMILES rời (dạng muối,
+chứa dấu `.`), phải tách lấy mảnh lớn nhất trước khi sinh cấu trúc 3D cho
+docking; lệch lớp 3:1 nghiêng về active nên không dùng accuracy để đánh giá
+mô hình.
+
 ## Môi trường
 
 Dựng bằng Miniforge (conda 26.9.4), kênh conda-forge.
@@ -87,3 +198,4 @@ truy nguyên chính xác số hiệu build của từng gói.
     scripts/          script PyMOL
     notebooks/        notebook xu ly du lieu
     results/          hinh dung cho bao cao
+    handover/         ghi chu ban giao giua hai nhanh
